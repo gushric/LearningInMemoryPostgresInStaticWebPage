@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Postgres in-Browser Learner</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Modern google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Premium Gradient Background -->
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+      <header class="glass-panel main-header">
+        <div class="header-titles">
+          <h1>🐘 PGLite Interactive Hub</h1>
+          <p>Learn PostgreSQL with an embedded browser database.</p>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Actions for Export/Import/Reset -->
+          <button id="btn-export" class="btn btn-primary" title="Export database to JSON file">
+            📤 Export JSON
+          </button>
+          
+          <label class="btn btn-secondary" title="Load database from JSON file">
+            📥 Import JSON
+            <input type="file" id="file-import" accept=".json" style="display: none;" />
+          </label>
+          
+          <button id="btn-reset" class="btn btn-danger" title="Drop and recreate all tables">
+            ⚠️ Reset Database
+          </button>
+        </div>
+      </header>
+
+      <div class="app-grid">
+        <!-- MANAGERS SECTION -->
+        <section class="glass-panel section-card">
+          <div class="section-header">
+            <h2>👔 Managers</h2>
+          </div>
+          
+          <!-- Manager Form -->
+          <form id="form-manager" class="entity-form">
+            <input type="hidden" id="manager-mode" value="add" />
+            <input type="hidden" id="mgr-update-id" value="" />
+            
+            <div class="form-row">
+              <div class="input-group">
+                <label for="mgr-first-name">First Name</label>
+                <input type="text" id="mgr-first-name" required placeholder="Alice" />
+              </div>
+              <div class="input-group">
+                <label for="mgr-last-name">Last Name</label>
+                <input type="text" id="mgr-last-name" required placeholder="Smith" />
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-manager" class="btn btn-success">➕ Add Manager</button>
+              <button type="button" id="btn-cancel-manager" class="btn btn-ghost hidden">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="table-container">
+            <table id="table-managers">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EMPLOYEES SECTION -->
+        <section class="glass-panel section-card">
+          <div class="section-header">
+            <h2>👥 Employees</h2>
+          </div>
+          
+          <!-- Employee Form -->
+          <form id="form-employee" class="entity-form">
+            <input type="hidden" id="employee-mode" value="add" />
+            <input type="hidden" id="emp-update-id" value="" />
+            
+            <div class="form-row">
+              <div class="input-group">
+                <label for="emp-first-name">First Name</label>
+                <input type="text" id="emp-first-name" required placeholder="Bob" />
+              </div>
+              <div class="input-group">
+                <label for="emp-last-name">Last Name</label>
+                <input type="text" id="emp-last-name" required placeholder="Johnson" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="input-group full-width">
+                <label for="emp-manager">Assigned Manager</label>
+                <!-- We dynamically populate this select list from the Managers table -->
+                <select id="emp-manager" required>
+                  <option value="" disabled selected>Select a Manager...</option>
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-employee" class="btn btn-success">➕ Add Employee</button>
+              <button type="button" id="btn-cancel-employee" class="btn btn-ghost hidden">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="table-container">
+            <table id="table-employees">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Manager</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Notifications container -->
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- main application logic -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
